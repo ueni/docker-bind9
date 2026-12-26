@@ -16,6 +16,11 @@ SHELL ["/bin/bash", "-ec"]
 RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y \
+        software-properties-common \
+        ca-certificates && \
+    add-apt-repository -y --no-update ppa:isc/bind && \
+    apt-get update && \
+    apt-get install -y \
         binutils \
         bind9 \
         bind9-utils
