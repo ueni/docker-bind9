@@ -19,7 +19,7 @@ RUN apt-get update && \
         software-properties-common \
         ca-certificates && \
     add-apt-repository -y --no-update ppa:isc/bind && \
-    apt-get update && \
+    apt-get update --error-on=any && \
     apt-get install -y \
         binutils \
         bind9 \

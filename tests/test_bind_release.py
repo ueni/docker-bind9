@@ -18,7 +18,7 @@ class BindReleaseTest(unittest.TestCase):
             self.assertIn(command, commands)
         self.assertLess(commands.index(prereqs), commands.index(ppa))
         self.assertLess(commands.index(ppa), commands.index(bind))
-        self.assertIn(['apt-get', 'update'], commands[commands.index(ppa) + 1:commands.index(bind)])
+        self.assertIn(['apt-get', 'update', '--error-on=any'], commands[commands.index(ppa) + 1:commands.index(bind)])
 
     def test_runtime_stage(self):
         dockerfile = (ROOT / 'Dockerfile').read_text()
